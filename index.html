@@ -1,1 +1,335 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Vanguard | Elite Strike Unit</title>
+  <style>
+    :root {
+      --bg-color: #050505;
+      --accent-red: #d91e2b;
+      --accent-dark: #5b0a0f;
+      --text-main: #ffffff;
+      --text-dim: #a0a0a0;
+    }
 
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      font-family: 'Arial', sans-serif;
+      overflow-x: hidden;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      position: sticky;
+      top: 0;
+      background: rgba(5, 5, 5, 0.95);
+      backdrop-filter: blur(8px);
+      z-index: 100;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--accent-red);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    nav button {
+      background: none;
+      border: 1px solid rgba(255,255,255,0.1);
+      color: var(--text-main);
+      padding: 0.5rem 1.2rem;
+      margin-left: 0.5rem;
+      cursor: pointer;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      transition: all 0.3s ease;
+    }
+
+    nav button:hover {
+      background: var(--accent-red);
+      color: #fff;
+      border-color: var(--accent-red);
+    }
+
+    main {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .bg-pattern {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: radial-gradient(circle at 50% 50%, rgba(217,30,43,0.12) 0%, rgba(0,0,0,1) 70%);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      max-width: 1200px;
+      width: 90%;
+      padding: 2rem;
+    }
+
+    .emblem {
+      width: 200px;
+      height: 200px;
+      background: linear-gradient(135deg, #b00000 0%, #330000 100%);
+      clip-path: polygon(0 20%, 20% 0, 80% 0, 100% 20%, 100% 80%, 80% 100%, 20% 100%, 0 80%);
+      margin: 0 auto 2rem auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 30px rgba(217,30,43,0.4);
+    }
+
+    .emblem span {
+      font-size: 3rem;
+      font-weight: 900;
+      color: #fff;
+      text-shadow: 0 0 10px rgba(255,255,255,0.5);
+    }
+
+    h1 {
+      font-size: 3.5rem;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+      text-transform: uppercase;
+      background: linear-gradient(to bottom, #fff, #ccc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 20px rgba(217,30,43,0.6);
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--accent-red);
+      color: #fff;
+      border: none;
+      padding: 1rem 2rem;
+      font-size: 1.1rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 0 15px rgba(217,30,43,0.5);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-primary:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 25px rgba(217,30,43,0.8);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.2);
+      color: var(--text-main);
+      padding: 1rem 2rem;
+      font-size: 1.1rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent-red);
+      color: var(--accent-red);
+      background: rgba(217,30,43,0.1);
+    }
+
+    .character-group {
+      position: absolute;
+      top: 10%;
+      left: -10%;
+      width: 30%;
+      pointer-events: none;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    .character-group.right {
+      left: auto;
+      right: -10%;
+      transform: scaleX(-1);
+    }
+
+    .character {
+      position: absolute;
+      width: 120px;
+      filter: drop-shadow(0 0 10px rgba(0,0,0,0.8));
+    }
+
+    .c1 { top: 0; left: 10%; }
+    .c2 { top: 25%; left: -5%; }
+    .c3 { top: 50%; left: 20%; }
+    .c4 { top: 75%; left: 5%; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-20px) scale(1.02); }
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.85);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      backdrop-filter: blur(4px);
+    }
+
+    .modal {
+      background: #111;
+      padding: 2rem;
+      border: 1px solid var(--accent-red);
+      border-radius: 8px;
+      width: 90%;
+      max-width: 500px;
+      position: relative;
+      box-shadow: 0 0 30px rgba(217,30,43,0.3);
+    }
+
+    .modal h2 {
+      color: #fff;
+      margin-bottom: 1rem;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    .modal p {
+      color: var(--text-dim);
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    .discord-tag {
+      background: #23272a;
+      border: 1px dashed var(--accent-red);
+      padding: 1rem;
+      text-align: center;
+      font-family: monospace;
+      font-size: 1.2rem;
+      color: #fff;
+      margin-bottom: 1rem;
+    }
+
+    .copy-btn {
+      background: var(--accent-red);
+      color: #fff;
+      border: none;
+      padding: 0.7rem 1.5rem;
+      font-weight: bold;
+      cursor: pointer;
+      text-transform: uppercase;
+      width: 100%;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 1rem; right: 1.2rem;
+      background: none;
+      border: none;
+      color: var(--text-dim);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    @media (max-width: 768px) {
+      h1 { font-size: 2.2rem; }
+      .character-group { display: none; }
+      .hero-buttons { flex-direction: column; width: 100%; }
+      .btn-primary, .btn-secondary { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">Vanguard</div>
+    <nav>
+      <button onclick="document.getElementById('join-modal').style.display='flex'">Вступить</button>
+      <button>Состав</button>
+    </nav>
+  </header>
+
+  <main>
+    <div class="bg-pattern"></div>
+
+    <!-- Декоративные фигурки (заглушки) -->
+    <div class="character-group">
+      <img src="https://via.placeholder.com/120x180/333/fff?text=Roblox+Char" alt="Character" class="character c1">
+      <img src="https://via.placeholder.com/120x180/333/fff?text=Roblox+Char" alt="Character" class="character c2">
+      <img src="https://via.placeholder.com/120x180/333/fff?text=Roblox+Char" alt="Character" class="character c3">
+      <img src="https://via.placeholder.com/120x180/333/fff?text=Roblox+Char" alt="Character" class="character c4">
+    </div>
+    <div class="character-group right">
+      <img src="https://via.placeholder.com/120x180/333/fff?text=Roblox+Char" alt="Character" class="character c1">
+      <img src="https://via.placeholder.com/120x180/333/fff?text=Roblox+Char" alt="Character" class="character c2">
+      <img src="https://via.placeholder.com/120x180/333/fff?text=Roblox+Char" alt="Character" class="character c3">
+      <img src="https://via.placeholder.com/120x180/333/fff?text=Roblox+Char" alt="Character" class="character c4">
+    </div>
+
+    <div class="hero-content">
+      <div class="emblem"><span>V</span></div>
+      <h1>Elite Strike Unit<br>Vanguard Division</h1>
+      <div class="hero-buttons">
+        <button class="btn-primary" onclick="document.getElementById('join-modal').style.display='flex'">Вступить в клан</button>
+        <button class="btn-secondary">Состав</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Модальное окно -->
+  <div id="join-modal" class="modal-overlay">
+    <div class="modal">
+      <button class="close-btn" onclick="document.getElementById('join-modal').style.display='none'">&times;</button>
+      <h2>Вступление в клан</h2>
+      <p>Чтобы вступить, напишите в Discord принимающему:</p>
+      <div class="discord-tag">vanguard_recruit_01</div>
+      <button class="copy-btn" onclick="copyTag()">Скопировать</button>
+      <p style="margin-top: 1.5rem; color: var(--text-dim); text-align: center;">
+        Потом вы пройдёте собеседование, и вас возьмут!
+      </p>
+    </div>
+  </div>
+
+  <script>
+    function copyTag() {
+      navigator.clipboard.writeText('vanguard_recruit_01').then(() => {
+        const btn = document.querySelector('.copy-btn');
+        const originalText = btn.innerText;
+        btn.innerText = 'Скопировано!';
+        setTimeout(() => btn.innerText = originalText, 2000);
+      });
+    }
+  </script>
+</body>
+</html>
